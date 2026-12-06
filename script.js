@@ -25,8 +25,8 @@
   /* ---------- contact links ---------- */
   const wa = txt => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(txt)}`;
   const setHref = (id, href) => { const e = $(id); if (e && href) e.href = href; };
-  setHref('#heroWa', wa("Hi Humaiz, mujhe apni website banwani hai."));
-  setHref('#ctWa', wa("Hi Humaiz, mujhe apni website banwani hai."));
+  setHref('#heroWa', wa("Hi Humaiz, I would like to get a website built."));
+  setHref('#ctWa', wa("Hi Humaiz, I would like to get a website built."));
   setHref('#ctMail', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(S.email)}&su=${encodeURIComponent('Project inquiry')}`);
   setHref('#ctTel', 'tel:' + S.phone);
   setHref('#ctIg', 'https://www.instagram.com/' + S.instagram);
@@ -35,8 +35,8 @@
 
   function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
   $('#copyMail').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(S.email); toast('Email copy ho gaya ✓'); }
-    catch { const r = document.createRange(); r.selectNode($('#mailTxt')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Email select ho gaya, Ctrl+C dabayein'); }
+    try { await navigator.clipboard.writeText(S.email); toast('Email copied ✓'); }
+    catch { const r = document.createRange(); r.selectNode($('#mailTxt')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Email selected, press Ctrl+C'); }
   });
 
   /* ---------- theme ---------- */
@@ -115,7 +115,7 @@
   function render(f) {
     grid.innerHTML = ''; let n = 0;
     LIST.forEach((p, i) => { if (f === 'All' || p.type === f) { grid.appendChild(card(p, i)); n++; } });
-    empty.hidden = n > 0; empty.textContent = LIST.length ? 'Is category mein abhi koi project nahi.' : 'Projects jald aa rahe hain.';
+    empty.hidden = n > 0; empty.textContent = LIST.length ? 'No projects in this category yet.' : 'Projects are coming soon.';
   }
   render('All');
   $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#filters button').forEach(x => x.classList.toggle('on', x === b)); render(b.dataset.f); });
@@ -137,7 +137,7 @@
     $('#mTags').innerHTML = (p.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
     const link = safeUrl(p.link), gh = safeUrl(p.github);
     $('#mActions').innerHTML = (link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Live site ↗</a>` : '') + (gh ? `<a class="btn ghost" href="${esc(gh)}" target="_blank" rel="noopener">GitHub ↗</a>` : '') +
-      `<a class="btn ghost" href="${esc(wa('Hi Humaiz, mujhe "' + p.title + '" jaisa project banwana hai.'))}" target="_blank" rel="noopener">Want something like this?</a>`;
+      `<a class="btn ghost" href="${esc(wa('Hi Humaiz, I would like a project like "' + p.title + '".'))}" target="_blank" rel="noopener">Want something like this?</a>`;
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
     $('#mClose').focus({ preventScroll: true });
   }

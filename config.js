@@ -1,9 +1,9 @@
-// Yahan apni details badal sakte hain
+// Edit your details here
 window.SITE = {
   name: "Humaiz",
-  whatsapp: "923483776031",          // wa.me number (country code ke sath, bina +)
+  whatsapp: "923483776031",          // wa.me number (with country code, no +)
   phone: "03343695029",
   email: "webdev476@gmail.com",
   instagram: "web_dev.offical_",
-  cv: ""                              // CV ho to uski file ka naam, e.g. "cv.pdf" (file isi folder mein rakhein)
+  cv: ""                              // File name of your CV, e.g. "cv.pdf" (put the file in this folder)
 };
