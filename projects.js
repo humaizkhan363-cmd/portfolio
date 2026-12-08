@@ -2,6 +2,27 @@
 // (Use the Admin Panel to add / edit / delete projects.)
 const PROJECTS = [
   {
+    "title": "Echoes of Stones - Historical Monuments of Pakistan",
+    "description": "A multi-page tourism website about Pakistan's historical monuments, ancient cities and cultural landmarks, organized by North, South, East and West zones.",
+    "type": "Frontend",
+    "status": "Live",
+    "goal": "To promote heritage awareness by giving travelers, students and photographers one easy place to explore Pakistan's historical sites and plan trips to them.",
+    "built": "A responsive multi-page website with a home page and featured monuments carousel, four zone pages (North, South, East, West), a photo gallery, a 7 Wonders page, a travel guide, travel packages, an about page, a contact form, a feedback page, a sitemap, and a mobile-friendly navbar with scroll animations.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Bootstrap",
+      "Font Awesome",
+      "AOS (Animate On Scroll)",
+      "Google Fonts"
+    ],
+    "image": "images/echoes-of-stones-historical-mo-mxf5g4vg.jpg",
+    "video": "videos/echoes-of-stones-historical-mo-mxf5fu0x.mp4",
+    "link": "",
+    "github": ""
+  },
+  {
     "title": "Nexus Service Marketing System",
     "description": "A telephone and internet service management system covering orders, feasibility checks, connections, equipment stock, billing and payments, with a separate login for each role.",
     "type": "Full Stack",
